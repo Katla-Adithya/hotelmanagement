@@ -1,4 +1,21 @@
-venv/
-mlruns/
+
+
 logs/
 MLOPS__PROJECT_1.egg-info/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.env
+
+# Data & Models
+artifacts/
+mlartifacts/
+mlflow.db
+mlruns/
+*.pkl
+*.csv
+
+# Jupyter
+.ipynb_checkpoints/
