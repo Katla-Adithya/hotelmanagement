@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg:        #0c0f1a;
+  --surface:   #131826;
+  --card:      #181e30;
+  --border:    #252d45;
+  --accent:    #c9a96e;
+  --accent-lt: #e8c98a;
+  --text:      #e8e4da;
+  --muted:     #7a8099;
+  --success:   #4ade80;
+  --cancel:    #f87171;
+  --input-bg:  #0f1422;
+  --radius:    12px;
+  --shadow:    0 8px 32px rgba(0,0,0,0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+}
+
+/* background grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* glow orbs */
+body::after {
+  content: '';
+  position: fixed;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(201,169,110,0.06) inset;
+  overflow: hidden;
+  animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ── */
+.container > h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-align: center;
+  padding: 2.4rem 2.4rem 0;
+  position: relative;
+}
+
+.container > h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-lt));
+  margin: 0.75rem auto 0;
+  border-radius: 2px;
+}
+
+/* ── Form ── */
+form {
+  padding: 2rem 2.4rem 2.4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+/* wide fields */
+form .form-group:first-child,
+form .form-group:last-of-type,
+form button {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* staggered entry */
+.form-group:nth-child(1)  { animation-delay: 0.05s; }
+.form-group:nth-child(2)  { animation-delay: 0.10s; }
+.form-group:nth-child(3)  { animation-delay: 0.15s; }
+.form-group:nth-child(4)  { animation-delay: 0.20s; }
+.form-group:nth-child(5)  { animation-delay: 0.25s; }
+.form-group:nth-child(6)  { animation-delay: 0.30s; }
+.form-group:nth-child(7)  { animation-delay: 0.35s; }
+.form-group:nth-child(8)  { animation-delay: 0.40s; }
+.form-group:nth-child(9)  { animation-delay: 0.45s; }
+.form-group:nth-child(10) { animation-delay: 0.50s; }
+
+label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.form-group:focus-within label {
+  color: var(--accent);
+}
+
+input[type="number"],
+select {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  width: 100%;
+  -moz-appearance: textfield;
+  appearance: auto;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { opacity: 0.4; }
+
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.15);
+  background: #111827;
+}
+
+input[type="number"]:hover,
+select:hover {
+  border-color: rgba(201,169,110,0.4);
+}
+
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a96e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+select option {
+  background: #1a2035;
+  color: var(--text);
+}
+
+/* ── Button ── */
+button[type="submit"] {
+  margin-top: 0.4rem;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-lt) 100%);
+  border: none;
+  border-radius: var(--radius);
+  color: #0c0f1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button[type="submit"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201,169,110,0.45);
+  filter: brightness(1.08);
+}
+
+button[type="submit"]:hover::after { opacity: 1; }
+button[type="submit"]:active { transform: translateY(0); }
+
+/* ── Result ── */
+.result {
+  margin: 0 2.4rem 2.4rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: var(--radius);
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+/* check if prediction is cancellation or not — use sibling selectors on p text */
+.result p { position: relative; z-index: 1; }
+
+/* default: success (not cancelling) */
+.result {
+  background: rgba(74,222,128,0.08);
+  border: 1px solid rgba(74,222,128,0.25);
+  color: var(--success);
+}
+
+/* override if cancellation text present — JS trick via data attr not available in pure CSS;
+   we style generically but provide both states via server-rendered class if needed */
+.result.cancel {
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.25);
+  color: var(--cancel);
+}
+
+.result::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, currentColor, transparent 70%);
+  opacity: 0.04;
+}
+
+/* ── Divider between form rows ── */
+form .form-group + .form-group {
+  position: relative;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  form {
+    grid-template-columns: 1fr;
+    padding: 1.4rem 1.4rem 2rem;
+  }
+  form .form-group:first-child,
+  form .form-group:last-of-type,
+  form button { grid-column: 1; }
+  .container > h2 { font-size: 1.4rem; padding: 1.8rem 1.4rem 0; }
+  .result { margin: 0 1.4rem 1.8rem; }
+}
